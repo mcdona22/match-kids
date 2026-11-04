@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:little_star_flashcards/core/presentation/animated_collapsible_widget.dart';
 import 'package:little_star_flashcards/core/presentation/centred_constrained_widget.dart';
@@ -9,7 +8,9 @@ import 'package:little_star_flashcards/core/presentation/screen_utils.dart';
 import 'package:little_star_flashcards/core/theme/toggle_theme_mode_button.dart';
 import 'package:little_star_flashcards/core/ui/screen_names.dart';
 import 'package:little_star_flashcards/core/ui/ui_dimensions.dart';
+import 'package:little_star_flashcards/features/multiply/data/multiply_screen_controller.dart';
 import 'package:little_star_flashcards/features/multiply/presentation/configuration_view.dart';
+import 'package:little_star_flashcards/features/multiply/presentation/multiply_practice_controller.dart';
 import 'package:little_star_flashcards/features/multiply/presentation/performance_view.dart';
 import 'package:little_star_flashcards/features/multiply/presentation/practice_session_view.dart';
 import 'package:loggy/loggy.dart';
@@ -19,7 +20,10 @@ class MultiplyScreen extends HookConsumerWidget with UiLoggy {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final testMode = useState<bool>(false);
+    final state = ref.watch(multiplyScreenControllerProvider);
+    final testMode = ref.watch(multiplyPracticeControllerProvider).testMode;
+    final practiceController = ref.watch(multiplyPracticeControllerProvider);
+    // final testMode = useState<bool>(false);
     return Scaffold(
       appBar: ScreenUtils.createAppBar(
         context,
@@ -35,7 +39,7 @@ class MultiplyScreen extends HookConsumerWidget with UiLoggy {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             AnimatedCollapsibleWidget(
-              isVisible: !testMode.value,
+              isVisible: !practiceController.testMode,
               child: const HeroWithGraphicView(
                 showGraphic: true,
                 graphicPath: 'assets/images/multiply.webp',
@@ -44,7 +48,7 @@ class MultiplyScreen extends HookConsumerWidget with UiLoggy {
               ),
             ),
             AnimatedCollapsibleWidget(
-              isVisible: !testMode.value,
+              isVisible: !testMode,
               child: const Column(
                 children: [
                   ConfigurationView(),
@@ -53,17 +57,12 @@ class MultiplyScreen extends HookConsumerWidget with UiLoggy {
               ),
             ),
             AnimatedCollapsibleWidget(
-              isVisible: testMode.value,
+              isVisible: practiceController.testMode,
               child: const PracticeSessionView(),
             ),
-            TextButton(
-              onPressed: () => testMode.value = !testMode.value,
-              child: Text(testMode.value ? 'Restore' : 'Disappear'),
-            )
           ],
         ),
       ),
     );
-    return const Center(child: Text('Under Construction'));
   }
 }

@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:little_star_flashcards/core/providers/shared_preferences_provider.dart';
-import 'package:little_star_flashcards/features/multiply/multiply_screen_state.dart';
+import 'package:little_star_flashcards/features/multiply/data/multiply_screen_state.dart';
 import 'package:loggy/loggy.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -44,7 +44,7 @@ class MultiplyScreenController extends _$MultiplyScreenController with UiLoggy {
         state.copyWith(cardCount: count, highestOperand: maxOperand);
 
     state = newState;
-    _writePreferences(session: newState);
+    _writePreferences();
   }
 
   void persistState() {
