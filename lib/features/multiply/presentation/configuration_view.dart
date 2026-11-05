@@ -62,7 +62,7 @@ class ConfigurationView extends HookConsumerWidget with UiLoggy {
                       deckSizeController, highestOperandController, ref);
                   editMode.value = !editMode.value;
                 },
-                icon: const Icon(Icons.edit),
+                icon: Icon(editMode.value ? Icons.save : Icons.edit),
                 label: Text(editMode.value ? 'Save Details' : 'Edit Details'),
               ),
               // if (!editMode.value)
