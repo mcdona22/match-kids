@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:little_star_flashcards/core/presentation/card_wrapper.dart';
+import 'package:little_star_flashcards/core/presentation/numeric_text_edit_widget.dart';
 import 'package:little_star_flashcards/core/presentation/screen_subheading.dart';
 import 'package:little_star_flashcards/core/ui/ui_dimensions.dart';
 import 'package:little_star_flashcards/features/multiply/data/problem.dart';
@@ -19,6 +21,8 @@ class PracticeSessionView extends HookConsumerWidget with UiLoggy {
 
     final mediaQueryHeight = MediaQuery.sizeOf(context).height;
     loggy.debug('media query height is $mediaQueryHeight');
+
+    final activeIndex = useState<int?>(null);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: UiDimensions.md),
@@ -40,7 +44,11 @@ class PracticeSessionView extends HookConsumerWidget with UiLoggy {
                     const SizedBox(height: UiDimensions.sm),
                 itemBuilder: (context, index) {
                   final problem = problemList[index];
-                  return ProblemView(problem: problem);
+                  return ProblemView(
+                    problem: problem,
+                    onTap: () => activeIndex.value = index,
+                    isActive: activeIndex.value == index,
+                  );
                 },
               ),
             ),
@@ -65,18 +73,87 @@ class PracticeSessionView extends HookConsumerWidget with UiLoggy {
 }
 
 class ProblemView extends HookConsumerWidget with UiLoggy {
-  const ProblemView({required this.problem, super.key});
+  const ProblemView(
+      {required this.problem,
+      this.isActive = false,
+      required this.onTap,
+      super.key});
 
   final Problem problem;
+  final bool isActive;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Text(
-      '${problem.op1} x ${problem.op2} = ?',
-      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            letterSpacing: 4.0,
+    final answerController =
+        useTextEditingController(text: problem.answer?.toString() ?? '');
+
+    useEffect(() {
+      if (isActive) {
+        answerController.text = problem.answer?.toString() ?? '';
+      }
+      return null;
+    }, [isActive, problem.answer]);
+
+    final style = Theme.of(context).textTheme.titleLarge;
+    return Container(
+      color: isActive
+          // ? Theme.of(context).colorScheme.primary.withOpacity(0.1)
+          ? Theme.of(context).colorScheme.primaryContainer
+          : null,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(UiDimensions.md),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            vertical: UiDimensions.xs,
+            horizontal: UiDimensions.sm,
           ),
-      textAlign: TextAlign.center,
+          child: Row(
+            spacing: UiDimensions.largeGap,
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              SizedBox(
+                width: 140.0,
+                child: Row(
+                  spacing: 12.0,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(problem.op1.toString(), style: style),
+                    Text('x', style: style),
+                    Text(problem.op2.toString(), style: style),
+                    if (isActive || problem.answer != null)
+                      Text(
+                        '=',
+                        style: style,
+                      ),
+                  ],
+                ),
+              ),
+              SizedBox(
+                width: 100.0,
+                child: isActive
+                    ? NumericTextEditWidget(
+                        label: '',
+                        controller: answerController,
+                        enabled: isActive,
+                      )
+                    : Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          problem.answer?.toString() ?? '',
+                          style: style?.copyWith(
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                        ),
+                      ),
+              )
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

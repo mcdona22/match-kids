@@ -6,6 +6,9 @@ part 'problem.freezed.dart';
 abstract class Problem with _$Problem {
   const Problem._();
 
-  const factory Problem({required int op1, required int op2, int? answer}) =
-      _Problem;
+  const factory Problem({
+    required int op1,
+    required int op2,
+    int? answer,
+  }) = _Problem;
 }

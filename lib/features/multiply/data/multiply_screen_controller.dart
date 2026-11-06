@@ -9,8 +9,9 @@ part 'multiply_screen_controller.g.dart';
 class MultiplyScreenController extends _$MultiplyScreenController with UiLoggy {
   @override
   MultiplyScreenState build() {
-    final multiplyDataRepository = ref.read(multiplyRepositoryProvider);
+    ref.onDispose(() => loggy.debug('MultiplyScreenController disposed'));
 
+    final multiplyDataRepository = ref.read(multiplyRepositoryProvider);
     return multiplyDataRepository.load();
   }
 

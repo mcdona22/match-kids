@@ -25,8 +25,11 @@ class NumericTextEditWidget extends StatelessWidget {
       ],
       enabled: enabled,
       decoration: InputDecoration(
+        isDense: true,
         labelText: label,
         labelStyle: textTheme.titleLarge,
+        contentPadding:
+            const EdgeInsets.symmetric(vertical: 4.0), // Tighten padding
       ),
     );
   }
