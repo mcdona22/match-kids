@@ -6,12 +6,14 @@ class NumericTextEditWidget extends StatelessWidget {
     required this.label,
     required this.controller,
     this.enabled = false,
+    this.focusNode,
     super.key,
   });
 
   final String label;
   final TextEditingController controller;
   final bool enabled;
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +21,7 @@ class NumericTextEditWidget extends StatelessWidget {
     return TextField(
       style: textTheme.headlineSmall,
       controller: controller,
+      focusNode: focusNode,
       keyboardType: TextInputType.number,
       inputFormatters: [
         FilteringTextInputFormatter.digitsOnly,

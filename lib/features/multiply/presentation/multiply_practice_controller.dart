@@ -46,4 +46,12 @@ class MultiplyPracticeController extends _$MultiplyPracticeController
     loggy.debug('generated some problems: $problems');
     return problems;
   }
+
+  void updateAnswer(int index, int? value) {
+    loggy.debug('updating index $index with value $value');
+    state = state.copyWith(
+      problemList: List.from(state.problemList)
+        ..[index] = state.problemList[index].copyWith(answer: value),
+    );
+  }
 }
