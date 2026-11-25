@@ -67,13 +67,10 @@ class PracticeSessionView extends HookConsumerWidget with UiLoggy {
           // Footer
           SizedBox(
             width: double.infinity,
-            child: ElevatedButton.icon(
+            // TODO add marking and persistence logic here - or another button
+            child: ElevatedButton(
               onPressed: () => answerMode.value = !answerMode.value,
-              icon: Icon(answerMode.value ? Icons.cancel : Icons.reviews),
-              label: Text(answerMode.value
-                  ? 'Hide Answers'
-                  : 'Show '
-                      'Answers'),
+              child: Text(answerMode.value ? 'Hide Marking' : 'Show Marking'),
             ),
           ),
 
@@ -83,7 +80,7 @@ class PracticeSessionView extends HookConsumerWidget with UiLoggy {
               onPressed: ref
                   .read(multiplyPracticeControllerProvider.notifier)
                   .endPractice,
-              icon: Icon(Icons.cancel),
+              icon: const Icon(Icons.cancel),
               label: const Text('Go Back'),
             ),
           ),

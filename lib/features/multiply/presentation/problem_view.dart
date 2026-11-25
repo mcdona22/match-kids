@@ -36,8 +36,24 @@ class ProblemView extends HookConsumerWidget with UiLoggy {
             TextSelection(baseOffset: 0, extentOffset: textValue.length);
         focusNode.requestFocus();
       }
+
       return null;
-    }, [isActive, problem.answer]);
+    }, [isActive]);
+
+    useEffect(() {
+      void handleFocusChange() {
+        if (!focusNode.hasFocus || true) {
+          loggy.debug('Focus lost');
+          if (!focusNode.hasFocus && isActive) {
+            final parsedValue = int.tryParse(answerController.text);
+            onUpdate(parsedValue);
+          }
+        }
+      }
+
+      focusNode.addListener(handleFocusChange);
+      return () => focusNode.removeListener(handleFocusChange);
+    }, [isActive, answerController, onUpdate]);
 
     final style = Theme.of(context).textTheme.titleLarge;
     return Container(
