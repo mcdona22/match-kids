@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:little_star_flashcards/features/multiply/data/multiply_practice_state.dart';
-import 'package:little_star_flashcards/features/multiply/data/multiply_screen_controller.dart';
+import 'package:little_star_flashcards/features/multiply/presentation/multiply_screen_controller.dart';
 import 'package:little_star_flashcards/features/multiply/data/problem.dart';
 import 'package:loggy/loggy.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';

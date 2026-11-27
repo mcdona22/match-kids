@@ -27,7 +27,7 @@ class FlashCard extends HookConsumerWidget with UiLoggy {
         child: child,
       ),
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: size, maxHeight: size),
+        constraints: const BoxConstraints(maxWidth: size, maxHeight: size),
         child: AspectRatio(
           aspectRatio: 1.0,
           child: ClipOval(

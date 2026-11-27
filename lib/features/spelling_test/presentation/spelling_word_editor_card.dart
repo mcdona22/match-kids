@@ -72,7 +72,6 @@ class SpellingWordEditorCard extends HookConsumerWidget {
 
 class _WordTextInput extends StatelessWidget {
   const _WordTextInput({
-    super.key,
     required this.controller,
   });
 
@@ -92,7 +91,7 @@ class _WordTextInput extends StatelessWidget {
 }
 
 class _WordInputControls extends HookConsumerWidget {
-  const _WordInputControls({required this.controller, super.key});
+  const _WordInputControls({required this.controller});
 
   final TextEditingController controller;
 

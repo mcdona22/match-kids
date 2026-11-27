@@ -3,7 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:little_star_flashcards/core/presentation/numeric_text_edit_widget.dart';
 import 'package:little_star_flashcards/core/ui/ui_dimensions.dart';
-import 'package:little_star_flashcards/features/multiply/data/multiply_screen_controller.dart';
+import 'package:little_star_flashcards/features/multiply/presentation/multiply_screen_controller.dart';
 import 'package:little_star_flashcards/features/multiply/presentation/multiply_practice_controller.dart';
 import 'package:loggy/loggy.dart';
 

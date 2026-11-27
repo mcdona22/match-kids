@@ -55,7 +55,7 @@ class TenFrameWidget extends HookConsumerWidget {
                   decoration: BoxDecoration(
                     color: hasDot
                         ? colorScheme.primaryContainer
-                        : colorScheme.primaryFixedDim.withOpacity(0.2),
+                        : colorScheme.primaryFixedDim.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color:
