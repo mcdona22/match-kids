@@ -69,8 +69,11 @@ class PracticeSessionView extends HookConsumerWidget with UiLoggy {
             width: double.infinity,
             // TODO add marking and persistence logic here - or another button
             child: ElevatedButton(
-              onPressed: () => answerMode.value = !answerMode.value,
-              child: Text(answerMode.value ? 'Hide Marking' : 'Show Marking'),
+              onPressed: ref
+                  .read(multiplyPracticeControllerProvider.notifier)
+                  .historySetFromAnswers,
+              // onPressed: () => answerMode.value = !answerMode.value,
+              child: Text(answerMode.value ? 'Hide Marking' : 'Mark Answers'),
             ),
           ),
 

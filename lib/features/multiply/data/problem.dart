@@ -11,4 +11,6 @@ abstract class Problem with _$Problem {
     required int op2,
     int? answer,
   }) = _Problem;
+
+  bool get correct => answer != null && op1 * op2 == answer;
 }

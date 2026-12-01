@@ -1,8 +1,9 @@
 import 'dart:math';
 
 import 'package:little_star_flashcards/features/multiply/data/multiply_practice_state.dart';
-import 'package:little_star_flashcards/features/multiply/presentation/multiply_screen_controller.dart';
+import 'package:little_star_flashcards/features/multiply/data/operand_competence_summary.dart';
 import 'package:little_star_flashcards/features/multiply/data/problem.dart';
+import 'package:little_star_flashcards/features/multiply/presentation/multiply_screen_controller.dart';
 import 'package:loggy/loggy.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -53,5 +54,39 @@ class MultiplyPracticeController extends _$MultiplyPracticeController
       problemList: List.from(state.problemList)
         ..[index] = state.problemList[index].copyWith(answer: value),
     );
+  }
+
+  ///
+  /// From the submitted answers create a list of updates for the overall
+  /// history of operand success
+  List<OperandCompetenceSummary> historySetFromAnswers() {
+    final List<OperandCompetenceSummary> summaries = [];
+
+    for (final problem in state.problemList) {
+      loggy.debug('problem: $problem.  Correct : ${problem.correct}');
+
+      for (final operand in [problem.op1, problem.op2]) {
+        final existingIndex = summaries.indexWhere((s) => s.operand == operand);
+
+        final current = existingIndex >= 0
+            ? summaries[existingIndex]
+            : OperandCompetenceSummary(operand: operand);
+
+        final updated = current.copyWith(
+            attempts: current.attempts + 1,
+            correct: current.correct + (problem.correct ? 1 : 0));
+
+        if (existingIndex >= 0) {
+          summaries[existingIndex] = updated;
+        } else {
+          loggy.debug('creating new summary for operand $operand');
+          summaries.add(updated);
+        }
+      }
+    }
+
+    loggy.debug('summaries : $summaries ');
+
+    return summaries;
   }
 }

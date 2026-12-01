@@ -15,7 +15,7 @@ class MultiplyScreenController extends _$MultiplyScreenController with UiLoggy {
     return multiplyDataRepository.load();
   }
 
-  updateSessionConfig(int count, int maxOperand) {
+  void updateSessionConfig(int count, int maxOperand) {
     final newState =
         state.copyWith(cardCount: count, highestOperand: maxOperand);
 
@@ -23,4 +23,18 @@ class MultiplyScreenController extends _$MultiplyScreenController with UiLoggy {
     final multiplyDataRepository = ref.read(multiplyRepositoryProvider);
     multiplyDataRepository.save(state);
   }
+
+  OperandCompetenceSummaryList getCompetenceSummaries() {
+    final OperandCompetenceSummaryList summaryList = [];
+
+    return summaryList;
+  }
+
+  ///
+  /// Updates the state's summaries with the provided summaries.  This is
+  /// used to update the competence summaries after a session has been completed.
+  ///
+  /// @param summaries The summaries to update the state with.
+  ///
+  void updateOperandSummaries(OperandCompetenceSummaryList summaries) {}
 }

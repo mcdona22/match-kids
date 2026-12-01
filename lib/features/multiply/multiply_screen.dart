@@ -47,6 +47,7 @@ class MultiplyScreen extends HookConsumerWidget with UiLoggy {
                       key: ValueKey('configure-view'),
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.start,
+                      spacing: UiDimensions.largeGap,
                       children: [
                         HeroWithGraphicView(
                           showGraphic: true,

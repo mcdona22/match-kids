@@ -8,6 +8,7 @@ abstract class OperandCompetenceSummary with _$OperandCompetenceSummary {
   const OperandCompetenceSummary._();
 
   const factory OperandCompetenceSummary({
+    required int operand,
     @Default(0) int attempts,
     @Default(0) int correct,
   }) = _OperandCompetenceSummary;
